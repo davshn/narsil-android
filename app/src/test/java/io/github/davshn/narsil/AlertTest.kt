@@ -38,6 +38,22 @@ class AlertTest {
     }
 
     @Test
+    fun anAlertTheKeyCannotOpenCarriesNothingOfItsSender() {
+        val actions = JSONArray().put(JSONObject().put("action", "view").put("label", "Abrir").put("url", "https://example.com"))
+        val sent = m().put("title", "Tu banco").put("message", "").put("sealed", true).put("priority", 5)
+            .put("actions", actions)
+            .put("click", "https://claude.ai/code/session_9")
+            .put("icon", "https://raw.githubusercontent.com/davshn/narsil-pet/main/assets/necesita-oscuro.png")
+        val alert = Alert.of(sent)
+        assertEquals("Narsil", alert.title)
+        assertFalse(alert.isUrgent)
+        assertEquals("sealed", alert.tag)
+        assertTrue(alert.views.isEmpty())
+        assertNull(alert.icon)
+        assertEquals("https://claude.ai/code", alert.opens)
+    }
+
+    @Test
     fun noTitleIsNarsil() {
         assertEquals("Narsil", Alert.of(JSONObject().put("id", "m2").put("message", "hola")).title)
     }

@@ -21,7 +21,11 @@ data class Alert(
     companion object {
         private const val SEALED = "🔒 Aviso cifrado: pon la clave en los ajustes de la app."
 
+        // What the key could not open may be anyone's: it shows as one quiet notice, with nothing of what came with it.
+        private val UNOPENED = Alert("Narsil", SEALED, false, "sealed", emptyList(), null, Links.CLAUDE_CODE)
+
         fun of(m: JSONObject): Alert {
+            if (m.optBoolean("sealed")) return UNOPENED
             val isUrgent = m.optInt("priority", 3) >= 4
             val tags = m.optJSONArray("tags")
             val conversation = (0 until (tags?.length() ?: 0)).map { tags!!.optString(it) }.firstOrNull { it.startsWith("conv-") }
@@ -34,7 +38,7 @@ data class Alert(
             val click = m.optString("click").takeIf { Links.isClaude(it) }
             return Alert(
                 title = m.optString("title").ifEmpty { "Narsil" },
-                body = if (m.optBoolean("sealed")) SEALED else m.optString("message"),
+                body = m.optString("message"),
                 isUrgent = isUrgent,
                 tag = if (!isUrgent && conversation != null) "done-$conversation" else id,
                 views = views,
