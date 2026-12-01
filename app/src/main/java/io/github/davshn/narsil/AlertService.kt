@@ -6,6 +6,7 @@ import android.content.Intent
 import android.content.pm.ServiceInfo
 import android.os.Build
 import android.os.IBinder
+import android.util.Log
 import androidx.core.app.ServiceCompat
 
 // Follows the alerts topic while the phone is on: a foreground service of the "specialUse" type, as Android 15 caps
@@ -26,7 +27,7 @@ class AlertService : Service() {
         }
         Notifier.createChannels(this)
         val type = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE else 0
-        ServiceCompat.startForeground(this, Notifier.SERVICE_ID, Notifier.serviceNotification(this, wanted), type)
+        ServiceCompat.startForeground(this, Notifier.SERVICE_ID, Notifier.serviceNotification(this), type)
         if (wanted != topic || stream == null) {
             stream?.stop()
             topic = wanted
@@ -37,7 +38,12 @@ class AlertService : Service() {
 
     private fun take(raw: org.json.JSONObject) {
         val settings = Settings(this)
-        Notifier.show(this, Alert.of(Seal.unseal(settings.key, raw)))
+        val key = settings.key
+        if (Seal.lacksSeal(key, raw)) {
+            Log.w(TAG, "An alert without the seal was not shown")
+        } else {
+            Notifier.show(this, Alert.of(Seal.unseal(key, raw)))
+        }
         raw.optString("id").takeIf { it.isNotEmpty() }?.let { settings.lastAlertId = it }
     }
 
@@ -48,6 +54,8 @@ class AlertService : Service() {
     }
 
     companion object {
+        private const val TAG = "Narsil"
+
         fun start(context: Context) {
             if (Settings(context).topic != null) context.startForegroundService(Intent(context, AlertService::class.java))
         }

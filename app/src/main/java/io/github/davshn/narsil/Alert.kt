@@ -4,7 +4,9 @@ import org.json.JSONObject
 
 // What a notification shows of an ntfy.sh message: a question or an error
 // (priority 4 and up) stays and buzzes its own way; a "done" takes the place of the last one of its conversation (its
-// `conv-` tag); ntfy's "view" actions as buttons, two at most; and a tap opens Claude Code in the app.
+// `conv-` tag); ntfy's "view" actions as buttons, two at most; and a tap opens Claude Code in the app. Anyone who
+// knows the topic can publish on it: a button only opens an https address, and a picture only comes from Narsil's
+// own assets.
 data class Alert(
     val title: String,
     val body: String,
@@ -17,8 +19,6 @@ data class Alert(
     data class View(val label: String, val url: String)
 
     companion object {
-        // Without a key anyone who knows the topic can publish on it: a picture only comes from Narsil's own assets.
-        private const val ART = "https://raw.githubusercontent.com/davshn/narsil-pet/main/assets/"
         private const val SEALED = "🔒 Aviso cifrado: pon la clave en los ajustes de la app."
 
         fun of(m: JSONObject): Alert {
@@ -28,7 +28,7 @@ data class Alert(
             val id = m.optString("id").ifEmpty { m.optLong("time").toString() }
             val actions = m.optJSONArray("actions")
             val views = (0 until (actions?.length() ?: 0)).mapNotNull { actions!!.optJSONObject(it) }
-                .filter { it.optString("action") == "view" && it.optString("url").isNotEmpty() }
+                .filter { it.optString("action") == "view" && Links.isHttps(it.optString("url")) }
                 .take(2)
                 .map { View(it.optString("label").ifEmpty { "Abrir" }, it.optString("url")) }
             val click = m.optString("click").takeIf { Links.isClaude(it) }
@@ -38,7 +38,7 @@ data class Alert(
                 isUrgent = isUrgent,
                 tag = if (!isUrgent && conversation != null) "done-$conversation" else id,
                 views = views,
-                icon = m.optString("icon").takeIf { it.startsWith(ART) },
+                icon = m.optString("icon").takeIf { Links.isArt(it) },
                 opens = click ?: Links.CLAUDE_CODE,
             )
         }

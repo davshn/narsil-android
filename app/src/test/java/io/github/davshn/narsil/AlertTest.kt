@@ -66,4 +66,22 @@ class AlertTest {
         assertEquals(art, Alert.of(m().put("icon", art)).icon)
         assertNull(Alert.of(m().put("icon", "https://example.com/a.png")).icon)
     }
+
+    @Test
+    fun aButtonOnlyOpensAnHttpsAddress() {
+        val actions = JSONArray()
+            .put(JSONObject().put("action", "view").put("label", "Tel").put("url", "tel:123"))
+            .put(JSONObject().put("action", "view").put("label", "Plain").put("url", "http://example.com"))
+            .put(JSONObject().put("action", "view").put("label", "App").put("url", "intent://x#Intent;end"))
+            .put(JSONObject().put("action", "view").put("label", "PR").put("url", "https://github.com/x"))
+        assertEquals(listOf("PR"), Alert.of(m().put("actions", actions)).views.map { it.label })
+    }
+
+    @Test
+    fun artThatLeavesNarsilsAssetsIsNotShown() {
+        val assets = "https://raw.githubusercontent.com/davshn/narsil-pet/main/assets/"
+        assertNull(Alert.of(m().put("icon", assets + "../../../../other/repo/main/a.png")).icon)
+        assertNull(Alert.of(m().put("icon", assets + "%2e%2e/a.png")).icon)
+        assertNull(Alert.of(m().put("icon", assets + "a.png?x=1")).icon)
+    }
 }

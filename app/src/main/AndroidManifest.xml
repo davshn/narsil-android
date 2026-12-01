@@ -45,7 +45,7 @@
 
         <activity
             android:name=".SettingsActivity"
-            android:exported="true"
+            android:exported="false"
             android:label="@string/settings_title"
             android:theme="@style/Theme.Narsil.Settings" />
 

@@ -16,6 +16,14 @@ object Links {
 
     fun isClaude(url: String?): Boolean = url != null && hostOf(url) == "claude.ai"
 
+    fun isHttps(url: String?): Boolean = url != null && !hostOf(url).isNullOrEmpty()
+
+    // One of Narsil's own drawings: a file in her assets, at their root or in a folder of theirs, and nothing that
+    // climbs out of them.
+    private val ART = Regex("^https://raw\\.githubusercontent\\.com/davshn/narsil-pet/main/assets/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+\\.(?:png|webp|gif|jpg)$")
+
+    fun isArt(url: String?): Boolean = url != null && ART.matches(url)
+
     fun isInApp(url: String?): Boolean = url != null && hostOf(url) in IN_APP
 
     // Google's and Apple's sign-ins, which refuse to run inside an app's WebView: in the phone's browser they would

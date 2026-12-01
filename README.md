@@ -140,7 +140,8 @@ The app is one of several pieces. Each one installs on its own:
 ## Security
 
 - The topic and the key are kept in the app's private storage, never in its code or in the page: the band gets only what they bring.
-- Without a key, anyone who knows your topic can read and publish on it. The app shows text from it only as text, and a picture only from Narsil's own drawings.
+- Without a key, anyone who knows your topic can read and publish on it. With a key, the app shows only what was sealed with it: a plain message on the topic is ignored. An alert's buttons are not sealed yet, so someone who knows the topic could still change them.
+- The app shows text from the topic only as text, a picture only from Narsil's own drawings, and a button only for an `https` address. The notification that stays does not show your topic.
 - The band's scripts and the channel to the app run only on `https://claude.ai`, in the page itself and not in its frames. Any other address opens in your browser.
 - The app pretends nothing: Claude, Google, and Cloudflare see it as the Android app it is.
 
