@@ -18,6 +18,9 @@ object Seal {
 
     fun isSealed(text: String?): Boolean = text?.startsWith(PREFIX) == true
 
+    // With a key, the mod seals all it sends: a plain message on the topic is someone else's, and is not shown.
+    fun lacksSeal(key: String?, m: JSONObject): Boolean = !key.isNullOrBlank() && !isSealed(m.optString("message"))
+
     // The text inside, or IllegalArgumentException when the key is not the one that sealed it.
     fun open(key: String, text: String): String {
         val bytes = bytesOf(text.removePrefix(PREFIX))

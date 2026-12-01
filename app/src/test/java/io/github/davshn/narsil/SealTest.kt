@@ -59,4 +59,13 @@ class SealTest {
             assertEquals("", m.getString("message"))
         }
     }
+
+    @Test
+    fun aPlainMessageLacksTheSealOnceThereIsAKey() {
+        val plain = JSONObject().put("title", "Narsil").put("message", "hola")
+        assertTrue(Seal.lacksSeal(key, plain))
+        assertFalse(Seal.lacksSeal(null, plain))
+        assertFalse(Seal.lacksSeal(" ", plain))
+        assertFalse(Seal.lacksSeal(key, JSONObject().put("message", sealed)))
+    }
 }

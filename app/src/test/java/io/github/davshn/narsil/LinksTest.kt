@@ -29,4 +29,23 @@ class LinksTest {
         assertFalse(Links.isInApp("https://github.com/davshn"))
         assertFalse(Links.isInApp("not a url"))
     }
+
+    @Test
+    fun tellsNarsilsOwnArt() {
+        val assets = "https://raw.githubusercontent.com/davshn/narsil-pet/main/assets/"
+        assertTrue(Links.isArt(assets + "parada-oscuro.png"))
+        assertTrue(Links.isArt(assets + "etapa2/trabajando-claro.png"))
+        assertFalse(Links.isArt(assets + "../../../../other/repo/main/a.png"))
+        assertFalse(Links.isArt(assets + "etapa2/"))
+        assertFalse(Links.isArt("https://example.com/a.png"))
+        assertFalse(Links.isArt(null))
+    }
+
+    @Test
+    fun tellsAnHttpsAddress() {
+        assertTrue(Links.isHttps("https://github.com/x"))
+        assertFalse(Links.isHttps("http://github.com/x"))
+        assertFalse(Links.isHttps("tel:123"))
+        assertFalse(Links.isHttps("https:///nohost"))
+    }
 }

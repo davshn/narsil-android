@@ -12,6 +12,7 @@ import android.graphics.BitmapFactory
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.net.toUri
+import java.io.ByteArrayOutputStream
 import java.net.HttpURLConnection
 import java.net.URL
 
@@ -22,6 +23,8 @@ object Notifier {
     private const val DONE = "done"
     private const val SERVICE = "service"
     const val SERVICE_ID = 1
+    private const val PICTURE_BYTES = 2 * 1024 * 1024
+    private const val PICTURE_SIDE = 2048
     private val NEEDS_BUZZ = longArrayOf(0, 300, 120, 300, 120, 600)
     private val DONE_BUZZ = longArrayOf(0, 200)
 
@@ -47,11 +50,12 @@ object Notifier {
         )
     }
 
-    fun serviceNotification(context: Context, topic: String): Notification =
+    // The topic is all it takes to read and publish the alerts: the notification does not show it.
+    fun serviceNotification(context: Context): Notification =
         NotificationCompat.Builder(context, SERVICE)
             .setSmallIcon(R.drawable.ic_stat_narsil)
             .setContentTitle("Narsil escucha tus avisos")
-            .setContentText("Topic $topic · toca para cambiarlo")
+            .setContentText("Toca para cambiar el topic")
             .setOngoing(true)
             .setContentIntent(
                 PendingIntent.getActivity(
@@ -94,15 +98,32 @@ object Notifier {
         return PendingIntent.getActivity(context, code, intent, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
     }
 
-    // Narsil's art, from her own assets only (Alert.of checks the address); none when it does not come in time.
+    // Narsil's art, from her own assets only (Alert.of checks the address); none when it does not come in time, or
+    // when it is larger than any of her drawings, in bytes or in pixels.
     private fun picture(url: String?): Bitmap? {
         if (url == null) return null
         return try {
             val c = URL(url).openConnection() as HttpURLConnection
             c.connectTimeout = 5_000
             c.readTimeout = 5_000
+            c.instanceFollowRedirects = false
             try {
-                c.inputStream.use(BitmapFactory::decodeStream)
+                if (c.responseCode != 200) return null
+                val bytes = c.inputStream.use { input ->
+                    val held = ByteArrayOutputStream()
+                    val part = ByteArray(16 * 1024)
+                    while (held.size() <= PICTURE_BYTES) {
+                        val read = input.read(part)
+                        if (read < 0) break
+                        held.write(part, 0, read)
+                    }
+                    held.toByteArray()
+                }
+                if (bytes.size > PICTURE_BYTES) return null
+                val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+                BitmapFactory.decodeByteArray(bytes, 0, bytes.size, bounds)
+                if (bounds.outWidth !in 1..PICTURE_SIDE || bounds.outHeight !in 1..PICTURE_SIDE) return null
+                BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
             } finally {
                 c.disconnect()
             }
