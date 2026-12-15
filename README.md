@@ -31,7 +31,7 @@ It is an **open source** app, released under the [MIT](#license) license. It is 
 ## Features
 
 ### Claude in Narsil's colors
-Claude wears the night-sea palette of [Narsil Skin](https://github.com/davshn/narsil-skin): backgrounds, text, borders, code blocks, and the purple glow while it works. It changes on its own with your phone's clock: light from 6:00 to 17:59 and dark from 18:00 to 5:59, whatever appearance you picked in Claude. The system bars follow it too. The colors go on from the very start of each page, so Claude's own never flash first.
+Claude wears the head-up display look of [Narsil Mastermind](https://github.com/davshn/narsil-mastermind): its aqua and blue palette on backgrounds, text, borders, and code blocks, a faint grid and glow behind the conversation, a writing box cut at two corners that lights up while you type, and an aqua glow while Claude works. It changes on its own with your phone's clock: light from 6:00 to 17:59 and dark from 18:00 to 5:59, whatever appearance you picked in Claude. The system bars and the settings screen follow it too. The colors go on from the very start of each page, so Claude's own never flash first.
 
 ### The band
 Above the box where you write, a strip shows the open conversation:

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Narsil Mastermind's palette (narsil-mastermind, app/renderer/styles.css), by night and by day. -->
+<resources>
+    <color name="narsil_ground">#070A0D</color>
+    <color name="narsil_page">#0B1115</color>
+    <color name="narsil_ink">#F2F7F8</color>
+    <color name="narsil_muted">#8A9AA3</color>
+    <color name="narsil_accent">#70E2DF</color>
+    <color name="narsil_accent_soft">#0F70E2DF</color>
+    <color name="narsil_accent_edge">#6670E2DF</color>
+    <color name="narsil_on_accent">#071012</color>
+
+    <color name="narsil_ground_day">#F2F5F5</color>
+    <color name="narsil_page_day">#F2F5F5</color>
+    <color name="narsil_ink_day">#11181C</color>
+    <color name="narsil_muted_day">#65747C</color>
+    <color name="narsil_accent_day">#0B7C7A</color>
+    <color name="narsil_accent_soft_day">#0F0B7C7A</color>
+    <color name="narsil_accent_edge_day">#660B7C7A</color>
+    <color name="narsil_on_accent_day">#F7FBFB</color>
+</resources>
