@@ -1,7 +1,8 @@
-/* Narsil's colors and styles on claude.ai, from the night sea theme of
-   narsil-skin: only the page's own design variables and a few parts, none of
-   that theme's wallpaper, waves or stars. Set at document_start, so the
-   page's own colors never flash first. */
+/* Narsil's colors and styles on claude.ai, from Narsil Mastermind's head-up
+   display (narsil-mastermind, app/renderer/styles.css): its palette, the faint
+   grid and glow behind the page and panels cut at the corners. Only the page's
+   own design variables and a few parts. Set at document_start, so the page's
+   own colors never flash first. */
 
 /* Each .cds-root the app mounts declares these again for itself, so setting
    them on html alone lasts only until it has mounted. */
@@ -10,86 +11,118 @@ html[data-mode="dark"] .cds-root:not([data-mode="light"]),
 html[data-mode="dark"] #static-composer,
 .cds-root[data-mode="dark"],
 .cds-dark-scope {
-  --cds-page-bg: #0f1a2c !important;
-  --cds-surface-0: #0b1422 !important;
-  --cds-surface-1: #0f1a2c !important;
-  --cds-surface-2: #16243b !important;
-  --cds-surface-3: #1a2a44 !important;
-  --cds-surface-panel: #16243b !important;
-  --cds-surface-popover: #22344f !important;
-  --cds-text-primary: #dce6fa !important;
-  --cds-text-secondary: color-mix(in srgb, #dce6fa 68%, transparent) !important;
-  --cds-text-stays-secondary: color-mix(in srgb, #dce6fa 68%, transparent) !important;
-  --cds-text-muted: color-mix(in srgb, #dce6fa 44%, transparent) !important;
-  --cds-text-accent: #5aaeff !important;
-  --cds-text-tint-blue: #5aaeff !important;
-  --cds-border: rgb(156 200 255 / 8%) !important;
-  --cds-border-line: rgb(156 200 255 / 16%) !important;
-  --cds-border-strong: rgb(156 200 255 / 26%) !important;
-  --cds-border-accent: color-mix(in srgb, #5aaeff 26%, transparent) !important;
-  --cds-bg-accent: color-mix(in srgb, #5aaeff 14%, transparent) !important;
-  --cds-bg-accent-layer: color-mix(in srgb, #5aaeff 7%, transparent) !important;
-  --cds-bg-accent-muted: color-mix(in srgb, #5aaeff 11%, transparent) !important;
-  --cds-bg-neutral-hover: rgb(156 200 255 / 9%) !important;
-  --bg-000: 217 46% 16% !important;
-  --bg-100: 217 49% 12% !important;
-  --bg-200: 217 52% 10% !important;
-  --bg-300: 217 52% 8% !important;
-  --bg-400: 217 52% 7% !important;
-  --bg-500: 217 52% 7% !important;
-  --text-000: 220 75% 92% !important;
-  --text-100: 220 75% 92% !important;
-  --text-200: 220 40% 80% !important;
-  --text-300: 220 30% 72% !important;
-  --text-400: 220 22% 62% !important;
-  --text-500: 220 22% 62% !important;
-  --accent-000: 209 100% 80% !important;
-  --accent-100: 209 100% 68% !important;
-  --accent-200: 209 100% 68% !important;
-  --accent-900: 209 70% 20% !important;
+  --narsil-ground: #070a0d;
+  --narsil-accent: #70e2df;
+  --narsil-accent-2: #4b96d9;
+  --narsil-grid-line: color-mix(in srgb, #70e2df 6%, transparent);
+  --narsil-ambient:
+    radial-gradient(ellipse 55% 48% at 72% 40%, rgba(55, 210, 204, 0.16), transparent 75%),
+    radial-gradient(ellipse 48% 42% at 22% 65%, rgba(65, 133, 225, 0.14), transparent 75%);
+  --cds-page-bg: #0b1115 !important;
+  --cds-surface-0: #070a0d !important;
+  --cds-surface-1: #0b1115 !important;
+  --cds-surface-2: #111c22 !important;
+  --cds-surface-3: #15232a !important;
+  --cds-surface-panel: #111c22 !important;
+  --cds-surface-popover: #18272f !important;
+  --cds-text-primary: #f2f7f8 !important;
+  --cds-text-secondary: color-mix(in srgb, #f2f7f8 72%, transparent) !important;
+  --cds-text-stays-secondary: color-mix(in srgb, #f2f7f8 72%, transparent) !important;
+  --cds-text-muted: #8a9aa3 !important;
+  --cds-text-accent: #70e2df !important;
+  --cds-text-tint-blue: #4b96d9 !important;
+  --cds-border: rgb(112 226 223 / 8%) !important;
+  --cds-border-line: rgb(112 226 223 / 16%) !important;
+  --cds-border-strong: rgb(112 226 223 / 28%) !important;
+  --cds-border-accent: color-mix(in srgb, #70e2df 35%, transparent) !important;
+  --cds-bg-accent: color-mix(in srgb, #70e2df 16%, transparent) !important;
+  --cds-bg-accent-layer: color-mix(in srgb, #70e2df 7%, transparent) !important;
+  --cds-bg-accent-muted: color-mix(in srgb, #70e2df 11%, transparent) !important;
+  --cds-bg-neutral-hover: rgb(112 226 223 / 9%) !important;
+  --bg-000: 200 33% 12% !important;
+  --bg-100: 204 31% 7% !important;
+  --bg-200: 207 30% 5% !important;
+  --bg-300: 210 30% 4% !important;
+  --bg-400: 204 33% 3% !important;
+  --bg-500: 204 33% 3% !important;
+  --text-000: 190 30% 96% !important;
+  --text-100: 190 30% 96% !important;
+  --text-200: 194 19% 82% !important;
+  --text-300: 197 14% 70% !important;
+  --text-400: 202 12% 59% !important;
+  --text-500: 202 12% 59% !important;
+  --accent-000: 178 70% 79% !important;
+  --accent-100: 178 66% 66% !important;
+  --accent-200: 178 66% 66% !important;
+  --accent-900: 179 56% 16% !important;
 }
 
 html[data-mode="light"],
 html[data-mode="light"] .cds-root:not([data-mode="dark"]),
 html[data-mode="light"] #static-composer,
 .cds-root[data-mode="light"] {
-  --cds-page-bg: #c9e7f1 !important;
-  --cds-surface-0: #b7deed !important;
-  --cds-surface-1: #c9e7f1 !important;
-  --cds-surface-2: #d6eef5 !important;
-  --cds-surface-3: #e0f3f8 !important;
-  --cds-surface-panel: #d6eef5 !important;
-  --cds-surface-popover: #eaf7fb !important;
-  --cds-text-primary: #0f2f47 !important;
-  --cds-text-secondary: color-mix(in srgb, #0f2f47 72%, transparent) !important;
-  --cds-text-stays-secondary: color-mix(in srgb, #0f2f47 72%, transparent) !important;
-  --cds-text-muted: color-mix(in srgb, #0f2f47 52%, transparent) !important;
-  --cds-text-accent: #1f83a8 !important;
-  --cds-text-tint-blue: #1f83a8 !important;
-  --cds-border: rgb(15 47 71 / 8%) !important;
-  --cds-border-line: rgb(15 47 71 / 16%) !important;
-  --cds-border-strong: rgb(15 47 71 / 26%) !important;
-  --cds-border-accent: color-mix(in srgb, #1f83a8 28%, transparent) !important;
-  --cds-bg-accent: color-mix(in srgb, #1f83a8 14%, transparent) !important;
-  --cds-bg-accent-layer: color-mix(in srgb, #1f83a8 7%, transparent) !important;
-  --cds-bg-accent-muted: color-mix(in srgb, #1f83a8 11%, transparent) !important;
-  --cds-bg-neutral-hover: rgb(15 47 71 / 7%) !important;
-  --bg-000: 195 62% 91% !important;
-  --bg-100: 195 59% 87% !important;
-  --bg-200: 195 55% 84% !important;
-  --bg-300: 195 52% 81% !important;
-  --bg-400: 195 50% 78% !important;
-  --bg-500: 195 50% 78% !important;
-  --text-000: 206 65% 17% !important;
-  --text-100: 206 65% 17% !important;
-  --text-200: 206 40% 28% !important;
-  --text-300: 206 30% 36% !important;
-  --text-400: 206 22% 44% !important;
-  --text-500: 206 22% 44% !important;
-  --accent-000: 196 69% 32% !important;
-  --accent-100: 196 69% 39% !important;
-  --accent-200: 196 69% 39% !important;
-  --accent-900: 196 60% 85% !important;
+  --narsil-ground: #f2f5f5;
+  --narsil-accent: #0b7c7a;
+  --narsil-accent-2: #2f6fae;
+  --narsil-grid-line: color-mix(in srgb, #2f6fae 7%, transparent);
+  --narsil-ambient:
+    radial-gradient(ellipse 55% 48% at 72% 40%, rgba(40, 170, 160, 0.18), transparent 75%),
+    radial-gradient(ellipse 48% 42% at 22% 65%, rgba(60, 125, 205, 0.14), transparent 75%);
+  --cds-page-bg: #f2f5f5 !important;
+  --cds-surface-0: #e3eaeb !important;
+  --cds-surface-1: #f2f5f5 !important;
+  --cds-surface-2: #f8fafa !important;
+  --cds-surface-3: #ffffff !important;
+  --cds-surface-panel: #f8fafa !important;
+  --cds-surface-popover: #ffffff !important;
+  --cds-text-primary: #11181c !important;
+  --cds-text-secondary: color-mix(in srgb, #11181c 76%, transparent) !important;
+  --cds-text-stays-secondary: color-mix(in srgb, #11181c 76%, transparent) !important;
+  --cds-text-muted: #65747c !important;
+  --cds-text-accent: #0b7c7a !important;
+  --cds-text-tint-blue: #2f6fae !important;
+  --cds-border: rgb(17 60 70 / 9%) !important;
+  --cds-border-line: rgb(17 60 70 / 17%) !important;
+  --cds-border-strong: rgb(17 60 70 / 28%) !important;
+  --cds-border-accent: color-mix(in srgb, #0b7c7a 35%, transparent) !important;
+  --cds-bg-accent: color-mix(in srgb, #0b7c7a 14%, transparent) !important;
+  --cds-bg-accent-layer: color-mix(in srgb, #0b7c7a 7%, transparent) !important;
+  --cds-bg-accent-muted: color-mix(in srgb, #0b7c7a 11%, transparent) !important;
+  --cds-bg-neutral-hover: rgb(17 60 70 / 7%) !important;
+  --bg-000: 0 0% 100% !important;
+  --bg-100: 180 14% 95% !important;
+  --bg-200: 180 13% 94% !important;
+  --bg-300: 187 17% 91% !important;
+  --bg-400: 186 15% 87% !important;
+  --bg-500: 186 15% 87% !important;
+  --text-000: 202 24% 9% !important;
+  --text-100: 202 24% 9% !important;
+  --text-200: 201 19% 20% !important;
+  --text-300: 200 13% 32% !important;
+  --text-400: 201 10% 44% !important;
+  --text-500: 201 10% 44% !important;
+  --accent-000: 179 85% 21% !important;
+  --accent-100: 179 84% 26% !important;
+  --accent-200: 179 84% 26% !important;
+  --accent-900: 178 45% 86% !important;
+}
+
+/* The ground behind the conversation: the glow, then the grid, then the
+   page's color. The tiles over it and their scroll layers let it through,
+   except where a pane takes the code theme's ground. --cds-page-bg itself
+   stays a color: fades, focus rings and pinned bars are painted with it. */
+html[data-mode] main.dframe-content {
+  background:
+    var(--narsil-ambient),
+    linear-gradient(var(--narsil-grid-line) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(90deg, var(--narsil-grid-line) 1px, transparent 1px) 0 0 / 28px 28px,
+    var(--df-bg-page) !important;
+}
+
+html[data-mode] [data-tiles-viewport] .tiles-shell:not([data-code-theme-ground], [data-code-theme-ground] *),
+html[data-mode] [data-tiles-viewport] .tiles-shell .epitaxy-own-scroll-layer:not([data-code-theme-ground], [data-code-theme-ground] *),
+html[data-mode] [data-tiles-viewport] .tiles-shell [data-own-layer-gutter]:not([data-code-theme-ground] *) {
+  background: transparent !important;
 }
 
 /* What the page does not take from those variables. */
@@ -98,6 +131,8 @@ html[data-mode="light"] #static-composer,
   background-color: var(--cds-surface-0) !important;
 }
 
+.dframe-root,
+.dframe-root .dframe-sidebar,
 .dframe-root[data-collapsed] .dframe-sidebar-body {
   --df-web-sidebar-bg: var(--cds-surface-0) !important;
 }
@@ -139,26 +174,25 @@ html[data-mode="light"] pre.code-block__code[style*="color: rgb(234, 236, 240)"]
   color: var(--cds-surface-0);
 }
 
-[data-cds="ChatComposer"] > .bg-surface-3 {
+/* The composer as one of the display's panels: cut at two corners, with an
+   edge that lights up and glows while it is written in. A beveled corner, not
+   a clip-path, so the menus that open out of it are not cut off. */
+[data-cds="ChatComposer"] > :is(.bg-surface-3, .bg-surface-popover) {
+  border-radius: 12px 0 !important;
+  corner-shape: bevel;
   box-shadow: inset 0 0 0 1px var(--cds-border-strong) !important;
 }
 
-[data-cds="ChatComposer"] > .bg-surface-3:focus-within {
-  box-shadow: inset 0 0 0 1.5px var(--cds-text-accent) !important;
+[data-cds="ChatComposer"] > :is(.bg-surface-3, .bg-surface-popover):focus-within {
+  box-shadow:
+    inset 0 0 0 1.5px var(--cds-text-accent),
+    inset 0 0 14px color-mix(in srgb, var(--cds-text-accent) 22%, transparent) !important;
 }
 
-/* The orange spark while Claude works, turned purple. */
+/* The orange spark while Claude works, turned aqua. */
 [data-cds="Spark"],
 [data-cds="WorkingMark"] {
-  filter: hue-rotate(262deg) saturate(1.3);
-}
-
-/* All the text in bold, as the theme has it. Narsil's own parts keep their
-   weights in band.css: a plain rule here, not a :not() of descendants, which
-   would walk every element's ancestors on each recalculation. */
-body,
-body * {
-  font-weight: 700 !important;
+  filter: hue-rotate(160deg) saturate(1.2);
 }
 
 /* The mark the content scripts look for, to tell whether this stylesheet

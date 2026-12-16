@@ -1,14 +1,23 @@
 /* A stylesheet of the manifest's, not a <style> the script adds: claude.ai's
    Content-Security-Policy may refuse the second, never the first. */
+/* In the look of Narsil Mastermind's panels (narsil-mastermind,
+   app/renderer/styles.css): cut at the corners, an aqua to blue edge that
+   glows, and lit brackets over two of the cuts. */
 #narsil-band,
 #narsil-event {
   --narsil-state: #8a90a6;
-  --narsil-muted: #a7adc0;
-  --narsil-text: #eceef5;
-  --narsil-bg: #0f1a2c;
-  --narsil-card: #16243b;
-  --narsil-track: #2a2e3d;
-  --narsil-line: #3a3f52;
+  --narsil-muted: #8a9aa3;
+  --narsil-text: #f2f7f8;
+  --narsil-bg: #111c22;
+  --narsil-bg-2: #0b1115;
+  --narsil-card: #111c22;
+  --narsil-track: color-mix(in srgb, #f2f7f8 12%, transparent);
+  --narsil-accent: #70e2df;
+  --narsil-accent-2: #4b96d9;
+  --narsil-amber: #f0b35a;
+  --narsil-on-accent: #071012;
+  --narsil-cut: 12px;
+  --narsil-tech: Bahnschrift, "sans-serif-condensed", "Roboto Condensed", system-ui, sans-serif;
   all: initial;
   display: block;
   flex: none;
@@ -19,39 +28,66 @@
 
 html[data-mode="light"] #narsil-band,
 html[data-mode="light"] #narsil-event {
-  --narsil-muted: #4a6a80;
-  --narsil-text: #0f2f47;
-  --narsil-bg: #e0f3f8;
-  --narsil-card: #c9e7f1;
-  --narsil-track: #b7deed;
-  --narsil-line: #9cc5d6;
+  --narsil-muted: #65747c;
+  --narsil-text: #11181c;
+  --narsil-bg: #ffffff;
+  --narsil-bg-2: #e8eeef;
+  --narsil-card: #f8fafa;
+  --narsil-track: color-mix(in srgb, #11181c 12%, transparent);
+  --narsil-accent: #0b7c7a;
+  --narsil-accent-2: #2f6fae;
+  --narsil-amber: #a85d06;
 }
 
 #narsil-band * {
   box-sizing: border-box;
 }
 
-/* Against skin.css's bold on everything: their own weights, as !important. */
-#narsil-band,
-#narsil-band *,
-#narsil-event,
-#narsil-event * {
-  font-weight: 400 !important;
-}
-
 #narsil-band .narsil-meter b {
-  font-weight: 700 !important;
+  font-weight: 700;
 }
 
 #narsil-band [hidden] {
   display: none !important;
 }
 
+/* The edge is the border box's gradient under the padding box's ground; a
+   beveled corner, not a clip-path, so the glow and the brackets stay outside. */
 #narsil-band {
-  padding: 8px 10px;
-  border: 1px solid var(--narsil-line);
-  border-radius: 10px;
-  background: var(--narsil-bg);
+  position: relative;
+  padding: 9px 12px;
+  border: 1.5px solid transparent;
+  border-radius: var(--narsil-cut);
+  corner-shape: bevel;
+  background:
+    linear-gradient(160deg, var(--narsil-bg), var(--narsil-bg-2)) padding-box,
+    linear-gradient(135deg, var(--narsil-accent), color-mix(in srgb, var(--narsil-accent) 45%, transparent) 45%, var(--narsil-accent-2)) border-box;
+  box-shadow: 0 0 8px color-mix(in srgb, var(--narsil-accent) 28%, transparent);
+}
+
+/* A lit bracket over the top left and bottom right cuts: an edge, the cut and
+   the other edge, drawn as one bent bar. */
+#narsil-band::before,
+#narsil-band::after {
+  content: "";
+  position: absolute;
+  width: calc(var(--narsil-cut) + 16px);
+  height: calc(var(--narsil-cut) + 16px);
+  background: var(--narsil-accent);
+  clip-path: polygon(0 100%, 0 var(--narsil-cut), var(--narsil-cut) 0, 100% 0, 100% 3px,
+    calc(var(--narsil-cut) + 1.3px) 3px, 3px calc(var(--narsil-cut) + 1.3px), 3px 100%);
+  pointer-events: none;
+}
+
+#narsil-band::before {
+  top: -1.5px;
+  left: -1.5px;
+}
+
+#narsil-band::after {
+  right: -1.5px;
+  bottom: -1.5px;
+  transform: rotate(180deg);
 }
 
 #narsil-band .narsil-head {
@@ -74,11 +110,14 @@ html[data-mode="light"] #narsil-event {
 }
 
 #narsil-band .narsil-level-name {
-  font-weight: 600 !important;
+  font-family: var(--narsil-tech);
+  font-weight: 600;
+  letter-spacing: .06em;
 }
 
 #narsil-band .narsil-level .narsil-bar i {
-  background: var(--narsil-accent, #5aaeff);
+  background: var(--narsil-amber);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--narsil-amber) 60%, transparent);
 }
 
 #narsil-band .narsil-notice {
@@ -132,8 +171,10 @@ html[data-mode="light"] #narsil-event {
   gap: 8px;
   margin: 0 0 6px;
   padding: 5px 8px;
+  border: 1px solid color-mix(in srgb, var(--narsil-accent) 22%, transparent);
   border-left: 3px solid var(--narsil-state);
-  border-radius: 8px;
+  border-radius: 0 8px 8px 0;
+  corner-shape: bevel;
   background: var(--narsil-card);
   font-size: 12px;
   cursor: pointer;
@@ -169,11 +210,11 @@ html[data-mode="light"] #narsil-event {
 #narsil-event .narsil-chip {
   flex: none;
   padding: 0 6px;
-  border-radius: 6px;
+  border-radius: 3px;
   background: var(--narsil-state);
-  color: #10121a;
-  font-size: 11px;
-  font-weight: 700 !important;
+  color: var(--narsil-on-accent);
+  font: 700 11px var(--narsil-tech);
+  letter-spacing: .04em;
 }
 
 #narsil-event .narsil-note {

@@ -28,7 +28,6 @@ import androidx.activity.addCallback
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
-import androidx.core.graphics.toColorInt
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
@@ -296,9 +295,8 @@ class MainActivity : ComponentActivity() {
 
     // Behind the system bars, the page's own ground, light by day and dark by night as the band's mode.js sets it.
     private fun paintBars() {
-        val hour = Calendar.getInstance().get(Calendar.HOUR_OF_DAY)
-        val isDay = hour in 6..17
-        frame.setBackgroundColor((if (isDay) "#c9e7f1" else "#0f1a2c").toColorInt())
+        val isDay = Daylight.isDay(Calendar.getInstance().get(Calendar.HOUR_OF_DAY))
+        frame.setBackgroundColor(getColor(if (isDay) R.color.narsil_page_day else R.color.narsil_page))
         WindowCompat.getInsetsController(window, frame).apply {
             isAppearanceLightStatusBars = isDay
             isAppearanceLightNavigationBars = isDay

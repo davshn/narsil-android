@@ -3,7 +3,39 @@
     <style name="Theme.Narsil" parent="android:Theme.DeviceDefault.DayNight">
         <item name="android:windowActionBar">false</item>
         <item name="android:windowNoTitle">true</item>
-        <item name="android:windowBackground">@android:color/black</item>
+        <item name="android:windowBackground">@color/narsil_ground</item>
     </style>
-    <style name="Theme.Narsil.Settings" parent="android:Theme.DeviceDefault.DayNight" />
+
+    <!-- The settings by night; SettingsActivity takes the day one between 6 and 18 h, as the page does. -->
+    <style name="Theme.Narsil.Settings" parent="android:Theme.Material">
+        <item name="android:windowBackground">@color/narsil_ground</item>
+        <item name="android:colorBackground">@color/narsil_ground</item>
+        <item name="android:colorPrimary">@color/narsil_ground</item>
+        <item name="android:colorPrimaryDark">@color/narsil_ground</item>
+        <item name="android:colorAccent">@color/narsil_accent</item>
+        <item name="android:colorControlNormal">@color/narsil_muted</item>
+        <item name="android:colorControlActivated">@color/narsil_accent</item>
+        <item name="android:textColorPrimary">@color/narsil_ink</item>
+        <item name="android:textColorSecondary">@color/narsil_muted</item>
+        <item name="android:textColorHint">@color/narsil_muted</item>
+        <item name="android:textColorHighlight">@color/narsil_accent_edge</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+
+    <style name="Theme.Narsil.Settings.Day" parent="android:Theme.Material.Light">
+        <item name="android:windowBackground">@color/narsil_ground_day</item>
+        <item name="android:colorBackground">@color/narsil_ground_day</item>
+        <item name="android:colorPrimary">@color/narsil_ground_day</item>
+        <item name="android:colorPrimaryDark">@color/narsil_ground_day</item>
+        <item name="android:colorAccent">@color/narsil_accent_day</item>
+        <item name="android:colorControlNormal">@color/narsil_muted_day</item>
+        <item name="android:colorControlActivated">@color/narsil_accent_day</item>
+        <item name="android:textColorPrimary">@color/narsil_ink_day</item>
+        <item name="android:textColorSecondary">@color/narsil_muted_day</item>
+        <item name="android:textColorHint">@color/narsil_muted_day</item>
+        <item name="android:textColorHighlight">@color/narsil_accent_edge_day</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
 </resources>
